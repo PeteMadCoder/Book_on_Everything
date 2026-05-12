@@ -1,0 +1,258 @@
+\documentclass[12pt, a4paper, oneside]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{parskip}
+\usepackage{microtype}
+\usepackage[pdfpagelayout=OneColumn]{hyperref}
+\usepackage{bookmark}
+\hypersetup{colorlinks=true, linkcolor=blue}
+
+\title{The Book on Everything}
+\author{Pedro}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\chapter{Introduction}
+\section{Purpose of this Book}
+\section{The Evolution of Software Engineering}
+
+\chapter{Foundations \& Computer Science}
+% Note: Originally Chapter 0
+
+\section{Computer Architecture \& Hardware Fundamentals}
+\subsection{Data Representation}
+\subsubsection{Binary}
+\subsubsection{Hexadecimal}
+\subsubsection{ASCII/Unicode}
+
+\subsection{Digital Logic \& Circuits}
+\subsubsection{Boolean Algebra}
+\subsubsection{Logic Gates}
+\subsubsection{Multiplexers}
+\subsubsection{ALUs}
+
+\subsection{CPU Architecture}
+\subsubsection{Von Neumann}
+\subsubsection{Instruction Sets}
+\subsubsection{Pipelining}
+\subsubsection{Clock Speed}
+
+\subsection{The Memory Hierarchy}
+\subsubsection{Registers}
+\subsubsection{L1/L2/L3 Cache}
+\subsubsection{RAM}
+
+\section{Algorithms \& Data Structures}
+
+\section{Operating Systems \& System Resources}
+\subsection{Processes}
+\subsection{Threads}
+\subsection{Concurrency}
+
+\section{The Internet \& Web Fundamentals}
+\subsection{DNS}
+\subsection{TCP/IP basics}
+
+\section{Programming Languages Overview}
+\subsection{The Low-Level: Assembly, C, C++}
+\subsection{The Modern Systems: Rust, Go}
+\subsection{The Enterprise Staples: Java, PHP}
+\subsection{The Web Rulers: JavaScript, TypeScript}
+\subsection{The Data \& AI King: Python}
+
+\chapter{The Engineering Lifecycle \& Culture}
+
+\section{Version Control \& Collaboration}
+\subsection{Git \& Version Control Systems}
+\subsection{Branching Strategies (GitFlow, Trunk-based)}
+\subsection{Code Reviews \& Pull Requests}
+
+\section{Methodologies \& Delivery}
+\subsection{Agile, Scrum, \& Kanban}
+\subsection{The Software Development Life Cycle (SDLC)}
+
+\section{The Human Element}
+\subsection{Team Dynamics \& Engineering Management}
+\subsection{Mentorship \& Career Progression}
+\subsection{Avoiding Burnout \& Managing Tech Debt}
+
+\chapter{Core Development}
+
+\section{Frontend Development}
+\subsection{UI Frameworks}
+\subsection{State Management}
+\subsection{Bundlers}
+\subsection{Mobile/Cross-Platform}
+
+\section{Backend Development}
+\subsection{APIs}
+\subsection{Web Frameworks}
+\subsection{Databases}
+\subsection{Authentication}
+\subsection{Queues}
+
+\section{Full-Stack Development}
+\subsection{Meta-Frameworks}
+\subsection{BaaS}
+\subsection{Monorepos}
+
+\section{Mobile Development}
+\subsection{Native}
+\subsection{Cross-Platform}
+
+\section{Embedded \& Firmware}
+\subsection{RTOS}
+\subsection{Microcontrollers}
+\subsection{Protocols}
+
+\chapter{Artificial Intelligence \& Machine Learning}
+
+\section{Machine Learning Fundamentals}
+\subsection{Libraries}
+\subsection{Deep Learning Frameworks}
+
+\section{Machine Learning Engineering}
+\subsection{Training}
+\subsection{Inference}
+\subsection{Feature Stores}
+\subsection{MLOps}
+
+\section{AI Engineering}
+\subsection{LLM APIs \& Foundation Models}
+\subsection{RAG \& Orchestration Frameworks}
+\subsubsection{LangChain}
+\subsubsection{LlamaIndex}
+\subsection{Vector Databases \& Embeddings}
+\subsection{Prompt Engineering \& AI Agents}
+
+\chapter{Data Engineering \& Analytics}
+
+\section{Data Engineering}
+\subsection{Orchestration}
+\subsection{Warehouses/Lakes}
+\subsection{ETL/ELT}
+
+\section{Data Analysis}
+\subsection{BI}
+\subsection{Python Stack}
+\subsection{Statistics}
+
+\section{Data Science}
+\subsection{Experimentation}
+\subsection{Predictive Modeling}
+
+\chapter{Infrastructure \& Operations}
+
+\section{DevOps}
+\subsection{CI/CD Platforms}
+\subsection{Containerisation}
+\subsection{Observability}
+
+\section{Infrastructure / IaC}
+\subsection{Terraform/Pulumi}
+\subsection{Cloud Providers}
+\subsection{Secrets Management}
+
+\section{Site Reliability Engineering}
+\subsection{SLOs/SLAs}
+\subsection{Incident Management}
+
+\section{Cloud Engineering}
+\subsection{Serverless}
+\subsection{Cloud-native Storage}
+\subsection{Cloud Security}
+
+\chapter{Networking}
+
+\section{Core Protocols}
+\subsection{TCP/UDP}
+\subsection{QUIC}
+\subsection{HTTP/2 \& 3}
+\subsection{DNS}
+\subsection{BGP}
+
+\section{Network Architecture}
+\subsection{VPCs}
+\subsection{Subnets}
+\subsection{Routing}
+
+\section{VPNs \& Private Networking}
+\subsection{Zero Trust}
+\subsection{WireGuard}
+\subsection{IPsec}
+
+\section{API Gateways, Proxies \& Load Balancing}
+\section{Service Meshes \& Distributed Networking}
+
+\chapter{Quality \& Reliability}
+
+\section{QA / Testing}
+\subsection{Strategy}
+\subsection{Manual Testing}
+\subsection{API/Contract Testing}
+
+\section{Test Automation Engineering}
+\subsection{Browser Automation}
+\subsection{Mobile Automation}
+\subsection{CI Integration}
+
+\section{Performance Engineering}
+\subsection{Load Testing}
+\subsection{Profiling}
+\subsection{Web Vitals}
+
+\chapter{Security}
+
+\section{Application Security}
+\subsection{SAST/DAST}
+\subsection{Threat Modelling}
+
+\section{Security Engineering}
+\subsection{Cryptography}
+\subsection{IAM}
+\subsection{Zero Trust}
+
+\section{Penetration Testing / Red Teaming}
+
+\section{Compliance \& Risk}
+\subsection{SOC2}
+\subsection{GDPR}
+\subsection{GRC Tools}
+
+\chapter{Architecture \& Design}
+
+\section{Software Architecture}
+\subsection{Patterns}
+\subsection{ADRs}
+\subsection{System Design}
+
+\section{Solutions Architecture}
+\subsection{Cloud Frameworks}
+\subsection{Cost Planning}
+
+\section{API Design}
+\subsection{Specs}
+\subsection{REST vs GraphQL vs gRPC}
+
+\chapter{Platform \& Tooling}
+
+\section{Platform Engineering}
+\subsection{IDPs}
+\subsection{Golden Paths}
+
+\section{Developer Experience / DX}
+\subsection{Tooling}
+\subsection{SDK Design}
+\subsection{Documentation}
+
+\section{Build Engineering}
+\subsection{Build Systems}
+\subsection{Artefact Management}
+
+\end{document}
