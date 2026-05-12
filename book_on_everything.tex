@@ -5,6 +5,8 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{parskip}
 \usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{float}
 \usepackage[pdfpagelayout=OneColumn]{hyperref}
 \usepackage{bookmark}
 \hypersetup{hidelinks}
@@ -19,52 +21,160 @@
 \tableofcontents
 
 \chapter{Introduction}
+
 \section{Purpose of this Book}
+
+This book is born from the realization that software engineering is taught and practiced (more often than not) in fragments. Students and developers learn to use frameworks and tools without understanding the protocols and technology they run on. As such, we end up writing code without understanding how the hardware executes it and deploy systems without understanding what protocols and network layers allow for them to connect.
+
+The primary goal of this work is to provide a \textbf{road-map} of the field as well as a way for me, the author, to condense my knowledge into a single place and find which areas I am lacking. It is an attempt to bridge gaps between the ever expanding and evolving software (and hardware) world, as to attempt to provide an understanding of the full picture into the world of technology.
+
+For the reader, this serves as:
+\begin{itemize}
+	\item \textbf{Comprehensive Guide:} a way to see the full picture in an increasingly complex industry.
+	\item \textbf{Anti Frog in a Well Philosophy:} a resource to help frontend, backend, and infrastructure engineers understand each others' world.
+	\item \textbf{Future Reference:} that documents the core principles that remain true, even as specific tools and frameworks fade and disappear.
+\end{itemize}
+
+For the author, this serves as:
+\begin{itemize}
+	\item \textbf{Memory Repository:} a for me to condense everything I know and that'll work as future reference.
+	\item \textbf{Self-Diagnosis:} a way for me to understand where I stand at and the short comings of my knowledge, in order to fill in the gaps.
+	\item \textbf{Hobby:} a way for me to productively spend my free time.
+\end{itemize}
+
+
+
 \section{The Evolution of Software Engineering}
 
-\chapter{Foundations \& Computer Science}
-% Note: Originally Chapter 0
+The history of our field is a story marked by the steady climb of the \textbf{abstraction ladder}. In the beginning, "software engineering" didn't exist. It started of as a craft performed in close proximity to the physical machine.
 
-\section{Computer Architecture \& Hardware Fundamentals}
-\subsection{Data Representation}
-\subsubsection{Binary}
-\subsubsection{Hexadecimal}
-\subsubsection{ASCII/Unicode}
+As the demands for more complex systems grew, we began to move away from the bare metal:
 
-\subsection{Digital Logic \& Circuits}
-\subsubsection{Boolean Algebra}
-\subsubsection{Logic Gates}
-\subsubsection{Multiplexers}
-\subsubsection{ALUs}
+\begin{enumerate}
+	\item \textbf{Beginning:} marked by managing memory, registers and clock cycles. Every byte mattered and the hardware was the biggest constraint.
+	\item \textbf{Structural Era:} the rise of high-level languages and standard architectures. Started thinking in objects, modules and reusable logic.
+	\item \textbf{Distributed Era:} the birth of the modern web and the cloud. The "machine" is no longer a box under the desk, in fact, it is cluster of virtualized resources spread across the globe.
+\end{enumerate}
 
-\subsection{CPU Architecture}
-\subsubsection{Von Neumann}
-\subsubsection{Instruction Sets}
-\subsubsection{Pipelining}
-\subsubsection{Clock Speed}
+This evolution has been a double-edged sword. While it has allowed the construction of systems with unimaginable scale and power, it has also turned the lower layers into "black boxes" for many engineers. To truly be an effective professional in the current era, one must be able to understand not just the tools of today, but also the foundations upon which they were built.
 
-\subsection{The Memory Hierarchy}
-\subsubsection{Registers}
-\subsubsection{L1/L2/L3 Cache}
-\subsubsection{RAM}
 
-\section{Algorithms \& Data Structures}
 
-\section{Operating Systems \& System Resources}
-\subsection{Processes}
-\subsection{Threads}
-\subsection{Concurrency}
 
-\section{The Internet \& Web Fundamentals}
-\subsection{DNS}
-\subsection{TCP/IP basics}
+\chapter{Hardware Foundations}
 
-\section{Programming Languages Overview}
-\subsection{The Low-Level: Assembly, C, C++}
-\subsection{The Modern Systems: Rust, Go}
-\subsection{The Enterprise Staples: Java, PHP}
-\subsection{The Web Rulers: JavaScript, TypeScript}
-\subsection{The Data \& AI King: Python}
+\section{Data Representation}
+
+At its most fundamental level, a computer is a physical machine of millions of tiny electronic switches called transistors. These switches do not inherently "know" what a number, a string of text or a video is, they only understand two physical states: the presence of an electrical charge (\textbf{1}) or the its absence (\textbf{0}).
+
+\textbf{Data Representation} is the process of mapping these physical states to abstract information. It is the first and most critical layer to the abstraction ladder. By establishing a set of conventions we can group these on/off states to represent anything and everything, from simple integers to complex structures of modern software.
+
+In this section, we'll explore how the \textit{bit} serves as the smallest unit of computing, how \textit{hexadecimal} as a more human friendly shorthand and how \textit{encoding standards} like Unicode allow us to represent all of the human language through simple numbers.
+
+\subsection{Binary}
+\subsection{Hexadecimal}
+\subsection{ASCII/Unicode}
+
+\section{Digital Logic \& Circuits}
+\subsection{Boolean Algebra}
+\subsection{Logic Gates}
+\subsection{Multiplexers}
+\subsection{ALUs}
+
+\section{CPU Architecture}
+\subsection{Von Neumann}
+\subsection{Instruction Sets}
+\subsection{Pipelining}
+\subsection{Clock Speed}
+
+\section{The Memory Hierarchy}
+\subsection{Registers}
+\subsection{L1/L2/L3 Cache}
+\subsection{RAM}
+
+
+
+
+\chapter{Operating Systems \& System Programming}
+
+Up to this point, we have explored the physical reality of computing: transistors, logic, processors and memory. However, raw hardware is extremely harsh and hostile for developers. If every time, the software engineers had to write code to manually manage RAM addresses, manage CPU clock cycles, instruct the hard disk where to write every bit of data (while being careful not to override anything important), every single application, no matter how simple, would takes months, if not years.
+
+To combat this problem, we have the Operating System (OS). The OS is the foundational layer that sits right above the bare metal. It acts as the mediator, helping to abstract the complexity of the hardware.
+
+Every piece of software relies on this foundation. Whether you're playing games on Windows or deploying web services to a massive cluster running Linux, an operating system is silently orchestrating every action, ensuring that multiple programs can run simultaneously without corrupting each other's data.
+
+
+\section{Kernel \& System Calls}
+
+At the very core of every operating system, lives the \textbf{Kernel}. It is the first program to be loaded into memory on boot and it remains there until the system goes to sleep.
+
+The Kernel has absolute power and access on the underlying hardware. It is also the manager with the only and last say as it dictates which program gets to use the resources, when they get use them and exactly which resources they are allowed to use.
+
+\subsection{UserSpace vs. Kernel Space}
+
+To maintain stability and security, modern processors enforce a strict boundary between two modes of operation:
+
+\begin{itemize}
+	\item \textbf{Kernel Mode (Ring 0):} the CPU can execute any instruction and access any memory address. The core of the operating system (the kernel) runs here, with unrestricted access to the underlying hardware.
+	\item \textbf{User Mode (Ring 3):} the CPU restricts certain privileged instructions and limits memory access to specific ranges. All user applications run in this restricted environment.
+\end{itemize}
+
+\begin{figure} [H]
+	\centering
+	\includegraphics[width=0.4\textwidth]{assets/execution_rings.png}
+	\caption{The x86 Protection Ring model}
+	\label{fig:execution_rings}
+\end{figure}
+
+This separation is why a badly written application can crash itself without bringing down the entire computer. If a process in User Space attempts to directly access hardware or memory it doesn't own, the CPU triggers an exception, and the kernel forcibly terminates the offending program (often resulting in the infamous "Segmentation Fault").
+
+\subsection{System Calls}
+
+If a user application is trapped in User Space without access to the hardware, how can it write a file to disk? How can a Python script send a network packet over the internet? How can a C program allocate more memory?
+
+They do it, by being good boys and asking the kernel politely for help. This request mechanism is called \textbf{System Call} or more simply: \textbf{\textit{syscall}}. 
+
+A system call is the programmatic interface (API) that the kernel provides to user applications. Whenever your code needs to interact with the physical world, it must stop what it is doing and invoke a syscall.
+
+\begin{figure} [H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{assets/link_user_kernel.png}
+	\caption{The relationship between User Space, Kernel Space, and the Hardware through System Calls.}
+	\label{fig:link_user_kernel}
+\end{figure}
+
+When a syscall is made, a \textbf{Context Switch} must occur. The CPU must save the state of your application, switch into Kernel Mode, verify permissions, execute the requested hardware operation and then switch back to User Mode to resu,e the program. All of this creates overhead. So if you write a loop that reads a file one single byte at a time, you are forcing the CPU to perform millions of context switches. Even if your high-level algorithm is mathematically perfect, the program with badly perform. High performance engineering often comes down to minimizing how often the program needs to cross this boundary (also, somewhat related, reduce the I/O).
+
+\section{Processes and Threads}
+\subsection{Concurrency vs Parallelism}
+\section{Memory Management}
+\subsection{Virtual Memory}
+\subsection{Stack vs Heap}
+\section{Concurrency and Synchronization}
+\subsection{Locks, Semaphores, and Mutexes}
+\section{Linux}
+\section{Virtual Machines}
+
+\chapter{Algorithms \& Data Structures}
+\section{Computational Complexity (Big O)}
+\section{Fundamental Data Structures}
+\subsection{Arrays and Linked Lists}
+\subsection{Stacks and Queues}
+\subsection{Trees and Graphs}
+\subsection{Hash Tables}
+\section{Core Algorithms}
+\subsection{Sorting and Searching}
+\subsection{Recursion and Dynamic Programming}
+
+\chapter{Programming Languages \& Paradigms}
+\section{Language Theory \& Compilers}
+\subsection{Interpretation vs Compilation}
+\subsection{Type Systems (Static vs Dynamic)}
+\section{The Low-Level: Assembly, C, C++}
+\section{The Modern Systems: Rust, Go}
+\section{The Managed Staples: Java, PHP, Python}
+\section{The Web Rulers: JavaScript, TypeScript}
+
 
 \chapter{The Engineering Lifecycle \& Culture}
 
@@ -170,11 +280,13 @@
 
 \chapter{Networking}
 
+\section{The Internet \& Web Fundamentals}
+\subsection{DNS}
+\subsection{TCP/IP Basics}
 \section{Core Protocols}
 \subsection{TCP/UDP}
 \subsection{QUIC}
 \subsection{HTTP/2 \& 3}
-\subsection{DNS}
 \subsection{BGP}
 
 \section{Network Architecture}
