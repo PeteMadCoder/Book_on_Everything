@@ -22,24 +22,32 @@ To compile the book, you need a LaTeX distribution installed (e.g., TeX Live, Mi
 
 ### Compilation
 
-Use `pdflatex` to generate the PDF. Note that because of the Table of Contents and internal links, you should run the command at least twice:
+You can compile the book using the provided `./compile.sh` script:
 
 ```bash
-pdflatex book_on_everything.tex
-pdflatex book_on_everything.tex
+./compile.sh
 ```
 
-Alternatively, use `latexmk` for automated compilation:
+Alternatively, compile with `latexmk`:
 
 ```bash
 latexmk -pdf book_on_everything.tex
 ```
 
+or manually with `pdflatex`:
+
+```bash
+pdflatex book_on_everything.tex
+pdflatex book_on_everything.tex
+```
+
 ## Project Structure
 
-- `book_on_everything.tex`: The main LaTeX source file.
+- `book_on_everything.tex`: The main LaTeX entry point.
+- `chapters/`: Modular LaTeX files for each chapter (`01_introduction.tex` through `15_platform_and_tooling.tex`).
+- `compile.sh`: Compilation helper script.
 - `assets/`: Directory for images, diagrams, and other media.
-- `README.md`: Project documentation (this file).
+- `README.md`: Project documentation.
 
 
 ## Author

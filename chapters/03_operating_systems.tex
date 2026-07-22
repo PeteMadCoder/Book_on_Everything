@@ -1,0 +1,59 @@
+\chapter{Operating Systems \& System Programming}
+
+Up to this point, we have explored the physical reality of computing: transistors, logic, processors and memory. However, raw hardware is extremely harsh and hostile for developers. If every time, the software engineers had to write code to manually manage RAM addresses, manage CPU clock cycles, instruct the hard disk where to write every bit of data (while being careful not to override anything important), every single application, no matter how simple, would takes months, if not years.
+
+To combat this problem, we have the Operating System (OS). The OS is the foundational layer that sits right above the bare metal. It acts as the mediator, helping to abstract the complexity of the hardware.
+
+Every piece of software relies on this foundation. Whether you're playing games on Windows or deploying web services to a massive cluster running Linux, an operating system is silently orchestrating every action, ensuring that multiple programs can run simultaneously without corrupting each other's data.
+
+
+\section{Kernel \& System Calls}
+
+At the very core of every operating system, lives the \textbf{Kernel}. It is the first program to be loaded into memory on boot and it remains there until the system goes to sleep.
+
+The Kernel has absolute power and access on the underlying hardware. It is also the manager with the only and last say as it dictates which program gets to use the resources, when they get use them and exactly which resources they are allowed to use.
+
+\subsection{UserSpace vs. Kernel Space}
+
+To maintain stability and security, modern processors enforce a strict boundary between two modes of operation:
+
+\begin{itemize}
+	\item \textbf{Kernel Mode (Ring 0):} the CPU can execute any instruction and access any memory address. The core of the operating system (the kernel) runs here, with unrestricted access to the underlying hardware.
+	\item \textbf{User Mode (Ring 3):} the CPU restricts certain privileged instructions and limits memory access to specific ranges. All user applications run in this restricted environment.
+\end{itemize}
+
+\begin{figure} [H]
+	\centering
+	\includegraphics[width=0.4\textwidth]{assets/execution_rings.png}
+	\caption{The x86 Protection Ring model}
+	\label{fig:execution_rings}
+\end{figure}
+
+This separation is why a badly written application can crash itself without bringing down the entire computer. If a process in User Space attempts to directly access hardware or memory it doesn't own, the CPU triggers an exception, and the kernel forcibly terminates the offending program (often resulting in the infamous "Segmentation Fault").
+
+\subsection{System Calls}
+
+If a user application is trapped in User Space without access to the hardware, how can it write a file to disk? How can a Python script send a network packet over the internet? How can a C program allocate more memory?
+
+They do it, by being good boys and asking the kernel politely for help. This request mechanism is called \textbf{System Call} or more simply: \textbf{\textit{syscall}}. 
+
+A system call is the programmatic interface (API) that the kernel provides to user applications. Whenever your code needs to interact with the physical world, it must stop what it is doing and invoke a syscall.
+
+\begin{figure} [H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{assets/link_user_kernel.png}
+	\caption{The relationship between User Space, Kernel Space, and the Hardware through System Calls.}
+	\label{fig:link_user_kernel}
+\end{figure}
+
+When a syscall is made, a \textbf{Context Switch} must occur. The CPU must save the state of your application, switch into Kernel Mode, verify permissions, execute the requested hardware operation and then switch back to User Mode to resu,e the program. All of this creates overhead. So if you write a loop that reads a file one single byte at a time, you are forcing the CPU to perform millions of context switches. Even if your high-level algorithm is mathematically perfect, the program with badly perform. High performance engineering often comes down to minimizing how often the program needs to cross this boundary (also, somewhat related, reduce the I/O).
+
+\section{Processes and Threads}
+\subsection{Concurrency vs Parallelism}
+\section{Memory Management}
+\subsection{Virtual Memory}
+\subsection{Stack vs Heap}
+\section{Concurrency and Synchronization}
+\subsection{Locks, Semaphores, and Mutexes}
+\section{Linux}
+\section{Virtual Machines}
