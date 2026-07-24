@@ -8,7 +8,168 @@ At its most fundamental level, a computer is a physical machine of millions of t
 
 In this section, we'll explore how the \textit{bit} serves as the smallest unit of computing, how \textit{hexadecimal} as a more human friendly shorthand and how \textit{encoding standards} like Unicode allow us to represent all of the human language through simple numbers.
 
+
+
+
+
 \subsection{Binary}
+
+At the lowest level of digital computing, all data, regardless of whether it represents a line of code, a high-resolution image, or a machine learning tensor, is reduced to sequences of vinary digits, or \textbf{bits}. A bit is the fundamental, indivisible unit of information in computer science, taking on one of the exactly two mutually exclusive states: $0$ or $1$.
+
+To understand why modern computing relies entirely on base-2 (binary) rather than base-10 (decimal) or analog representations, we must examine the physical properties of modern electronics, the mathematical elegance of Boolean logic, and how physical hardware interprets electrical signals.
+
+
+
+\subsubsection{Voltage Thresholds and Noise Immunity}
+
+An analog computer attempts to store and process continuous values using arbitrary voltage levels. However, physical circuits suffer from thermal noise, electromagnetic interference, component degradation, and voltage drops across power rails. In an analog system, even minor electrical noise degrades data integrity permanently.
+
+Binary computing achieves reliability through \textbf{discrete thresholding}. By classifying voltages into two distinct ranges, digital systems achieve high noise immunity.
+
+\begin{figure} [H]
+	\centering
+	\includegraphics[width=0.4\textwidth]{assets/transistor_voltage_thresholds.png}
+	\caption{The x86 Protection Ring model}
+	\label{fig:transistor_voltage_thresholds}
+\end{figure}
+
+
+Any voltage between $2.0\text{V}$ and $5.0\text{V}$ is registered cleanly as a logical $1$, while any voltage between $0.0\text{V}$ and $0.8\text{V}$ is registered as a logical $0$. Fluctuations within these safe zones are completely ignored by receiver circuits, making digital binary hardware exponentially more resilient to physical noise than analog alternatives.
+
+
+\subsubsection{Positional Number System (Base-2)}
+
+The binary system is a \textbf{positional number system} wth a base (or radix) of 2. In general, any integer $N$ in a positional system with base $b$ is expressed as a sum of powers.
+
+\begin{equation}
+	N = \sum_{i=0}^{n-1} d_i \cdot b^i = d_{n-1}b^{n-1} + d_{n-2}b^{n-2} + \dots + d_1b^1 + d_0b^0
+\end{equation}
+
+Where each digit $d_i \in \{0, 1, \dots, b-1\}$. In binary ($b=2$), each digit's positional weight is a power of 2 ($2^0, 2^1, 2^2, 2^3, \dots$).
+
+\paragraph{Bit Aggregation Units}
+Hardware aggregates raw bits into standardized grouping sizes to standardize memory addressing and instruction sets:
+\begin{itemize}
+	\item \textbf{Bit:} 1 bit ($0$ or $1$).
+	\item \textbf{Nibble:} 4 bits ($2^4 = 16$ possible values).
+	\item \textbf{Byte:} 8 bits ($2^8 = 256$ possible values,
+	range $0 \dots 255$).
+	\item \textbf{Half-Word / Word / Double-Word:} Architecture-dependent groups (typically 16-bit, 32-bit, or 64-bit on modern x86\_64 / ARM64 CPUs).
+\end{itemize}
+
+\paragraph{Example: Binary to Decimal Conversion}
+To convert the 8-bit unsigned binary number $10110101_2$ to decimal ($10_{10}$):
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+		\hline
+		\textbf{Bit Position ($i$)} & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\ \hline
+		\textbf{Weight ($2^i$)} & 128 & 64 & 32 & 16 & 8 & 4 & 2 & 1 \\ \hline
+		\textbf{Bit Value ($d_i$)} & 1 & 0 & 1 & 1 & 0 & 1 & 0 & 1 \\ \hline
+		\textbf{Product ($d_i \cdot 2^i$)} & 128 & 0 & 32 & 16 & 0 & 4 & 0 & 1 \\ \hline
+	\end{tabular}
+	\caption{Positional breakdown of $10110101_2$.}
+\end{table}
+
+\begin{equation}
+	N_{10} = 128 + 0 + 32 + 16 + 0 + 4 + 0 + 1 = 181_{10}
+\end{equation}
+
+
+\subsubsection{Representing Signed Integers: Two's Complement}
+
+Unsigned binary can only represent non-negative numbers ($0 \dots 2^n - 1$). To process negative quantities, computer architectures require a signed number convention.
+
+Historically, three encoding strategies were devised:
+\begin{enumerate}
+	\item \textbf{Sign-and-Magnitude:} Uses the Most Significant Bit (MSB is the bit with the highest value, usually the one to the left during representation) as a sign flag($0 = +, 1 = -$).
+	\item \textbf{One's Complement:} Negates a number by bitwise inverting all bits ($0 \to 1, 1 \to 0$).
+	\item \textbf{Two's Complement:} The universal standard in modern processors.
+\end{enumerate}
+
+\paragraph{Why Two's Complement Won}
+Both Sign-and-Magnitude and One's Complement suffer from severe hardware drawbacks:
+\begin{itemize}
+	\item \textbf{Dual Zeros:} They produce two representations of zero ($+0$ and $-0$), requiring extra logic gates to verify equality.
+	\item \textbf{Complex Arithmetic Circuits:} Subtracting numbers required conditional branching or end-around carry logic.
+\end{itemize}
+
+In \textbf{Two's Complement}, the MSB carries a negative positional weight ($-2^{n-1}$ instead of $+2^{n-1}$). For an $n$ bit integer, the decimal value is:
+
+\begin{equation}
+	N_{10} = -d_{n-1} \cdot 2^{n-1} + \sum_{i=0}^{n-2} d_i \cdot 2^i
+\end{equation}
+
+For an 8-bit integer, the MSB has a weight of $-128$:
+\begin{itemize}
+	\item $01111111_2 = 0 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = +127_{10}$ (Maximum positive value)
+	\item $00000000_2 = 0_{10}$
+	\item $11111111_2 = -128 + 127 = -1_{10}$
+	\item $10000000_2 = -128_{10}$ (Minimum negative value)
+\end{itemize}
+
+Range for an $n$-bit Two's Complement integer: $[-2^{n-1}, \, 2^{n-1} - 1]$.
+
+\paragraph{Deriving Two's Complement (Bit Inversion + 1)}
+To negate any binary number in Two's Complement:
+\begin{enumerate}
+	\item Invert all bits (bitwise NOT).
+	\item Add 1 to the result.
+\end{enumerate}
+
+\textbf{Example: Representing $-5_{10}$ in an 8-bit byte}
+\begin{itemize}
+	\item $+5_{10}$ in binary: \texttt{0000 0101}
+	\item Step 1 (Bitwise NOT): \texttt{1111 1010}
+	\item Step 2 (Add 1): \texttt{1111 1011} $= -5_{10}$
+\end{itemize}
+
+Because of Two's Complement, \textbf{subtraction is hardware-identical to addition}: $A - B \equiv A + (-B)$. CPUs reuse the exact same adder circuits (ALU) for both operations without requiring separate subtraction hardware.
+
+\subsubsection{Binary Arithmetic and Bitwise Operations}
+
+\paragraph{Binary Addition}
+Binary addition follows four basic rules:
+$0+0=0$, $0+1=1$, $1+0=1$, and $1+1=0 \text{ (with a carry of } 1\text{)}$.
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{r c c c c c c c c l}
+		& & 1 & 1 & 1 & & & & & \textit{(Carries)} \\
+		& 0 & 0 & 1 & 1 & 1 & 0 & 1 & 0 & ($58_{10}$) \\
+		$+$ & 0 & 0 & 0 & 1 & 1 & 1 & 0 & 1 & ($29_{10}$) \\
+		\hline
+		$=$ & 0 & 1 & 0 & 1 & 0 & 1 & 1 & 1 & ($87_{10}$)
+	\end{tabular}
+	\caption{8-bit binary addition example.}
+\end{table}
+
+\paragraph{Bitwise Logic Operations}
+At the hardware level, programming languages expose primitive bitwise instructions that execute in a single CPU clock cycle:
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{|c|c|c|c|c|c|}
+		\hline
+		\textbf{$A$} & \textbf{$B$} & \textbf{AND ($A \mathbin{\&} B$)} & \textbf{OR ($A \mid B$)} & \textbf{XOR ($A \oplus B$)} & \textbf{NOT ($\sim A$)} \\ \hline
+		0 & 0 & 0 & 0 & 0 & 1 \\ \hline
+		0 & 1 & 0 & 1 & 1 & 1 \\ \hline
+		1 & 0 & 0 & 1 & 1 & 0 \\ \hline
+		1 & 1 & 1 & 1 & 0 & 0 \\ \hline
+	\end{tabular}
+	\caption{Bitwise truth tables.}
+\end{table}
+
+\paragraph{Bit Shifts}
+Bit shifts move all bits left or right by a specified number of positions:
+\begin{itemize}
+	\item \textbf{Logical Shift Left (\texttt{<<}):} Shifts bits to the left, padding with zeros on the right. Equivalent to multiplying by $2^k$:
+	$$\texttt{0000 0101}_2 (5_{10}) \ll 2 = \texttt{0001 0100}_2 (20_{10})$$
+	\item \textbf{Logical Shift Right (\texttt{>>}):} Shifts bits to the right, discarding LSBs and padding with zeros on the left. Equivalent to unsigned division by $2^k$.
+	\item \textbf{Arithmetic Shift Right:} Preserves the MSB (sign bit) while shifting right, preserving negative values in Two's Complement.
+\end{itemize}
+
 \subsection{Hexadecimal}
 \subsection{ASCII/Unicode}
 
