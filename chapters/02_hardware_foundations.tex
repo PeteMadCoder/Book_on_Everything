@@ -34,7 +34,7 @@ Binary computing achieves reliability through \textbf{discrete thresholding}. By
 \end{figure}
 
 
-Any voltage between $2.0\text{V}$ and $5.0\text{V}$ is registered cleanly as a logical $1$, while any voltage between $0.0\text{V}$ and $0.8\text{V}$ is registered as a logical $0$. Fluctuations within these safe zones are completely ignored by receiver circuits, making digital binary hardware exponentially more resilient to physical noise than analog alternatives.
+Any voltage between $2.0\mathrm{V}$ and $5.0\mathrm{V}$ is registered cleanly as a logical $1$, while any voltage between $0.0\mathrm{V}$ and $0.8\mathrm{V}$ is registered as a logical $0$. Fluctuations within these safe zones are completely ignored by receiver circuits, making digital binary hardware exponentially more resilient to physical noise than analog alternatives.
 
 
 \subsubsection{Positional Number System (Base-2)}
@@ -131,7 +131,7 @@ Because of Two's Complement, \textbf{subtraction is hardware-identical to additi
 
 \paragraph{Binary Addition}
 Binary addition follows four basic rules:
-$0+0=0$, $0+1=1$, $1+0=1$, and $1+1=0 \text{ (with a carry of } 1\text{)}$.
+$0+0=0$, $0+1=1$, $1+0=1$, and $1+1=0 \mbox{ (with a carry of } 1\mbox{)}$.
 
 \begin{table}[H]
 	\centering
@@ -171,7 +171,234 @@ Bit shifts move all bits left or right by a specified number of positions:
 \end{itemize}
 
 \subsection{Hexadecimal}
+
+While computers operate natively in binary, reading and writing long strings of $0$s and $1$s is extremely tedious and error-prone for software engineers. A 64-bit memory address expressed in binary requires 64 individual characters (e.g., \texttt{0111 1111 1111 1111 0101 1111 1011 1111 1111 0000 0000 0000 0000 0000 0000 0000}), making it virtually unreadable at a glance.
+
+To solve this problem without losing direct alignment with underlying hardware bits, computer science uses the \textbf{Hexadecimal} (base-16) number system. Hexadecimal acts as a compact, human-readable shorthand for binary data.
+
+\subsubsection{The Mathematical Relationship between Base-16 and Base-2}
+
+The fundamental reason hexadecimal is chosen over decimal for compact binary representation lies in the power-of-two relationship:
+
+\begin{equation}
+	16 = 2^4
+\end{equation}
+
+Because $16$ is an exact power of $2$, \textbf{exactly 4 binary bits (1 nibble) map precisely to 1 hexadecimal digit}. In contrast, base-10 ($10$) is not a power of 2, which causes decimal digits to misalign with byte boundaries.
+
+\paragraph{Digit Character Set}
+Base-16 requires 16 distinct symbols. It uses standard Arabic numerals for values $0$ through $9$, and the first six letters of the Latin alphabet ($A$ through $F$, case-insensitive) for values $10$ through $15$:
+
+\begin{table}[H]
+	\centering
+	\resizebox{\linewidth}{!}{%
+	\begin{tabular}{|c|c|c||c|c|c|}
+		\hline
+		\textbf{Decimal} & \textbf{Binary (Nibble)} & \textbf{Hexadecimal} & \textbf{Decimal} & \textbf{Binary (Nibble)} & \textbf{Hexadecimal} \\ \hline
+		0  & \texttt{0000} & \texttt{0} & 8  & \texttt{1000} & \texttt{8} \\ \hline
+		1  & \texttt{0001} & \texttt{1} & 9  & \texttt{1001} & \texttt{9} \\ \hline
+		2  & \texttt{0010} & \texttt{2} & 10 & \texttt{1010} & \texttt{A} \\ \hline
+		3  & \texttt{0011} & \texttt{3} & 11 & \texttt{1011} & \texttt{B} \\ \hline
+		4  & \texttt{0100} & \texttt{4} & 12 & \texttt{1100} & \texttt{C} \\ \hline
+		5  & \texttt{0101} & \texttt{5} & 13 & \texttt{1101} & \texttt{D} \\ \hline
+		6  & \texttt{0110} & \texttt{6} & 14 & \texttt{1110} & \texttt{E} \\ \hline
+		7  & \texttt{0111} & \texttt{7} & 15 & \texttt{1111} & \texttt{F} \\ \hline
+	\end{tabular}%
+	}
+	\caption{Direct mapping between Decimal, 4-bit Binary, and Hexadecimal.}
+	\label{tab:hex_mapping}
+\end{table}
+
+\paragraph{Notation Conventions}
+To distinguish hexadecimal numbers from decimal numbers in source code and documentation, explicit prefixes or suffixes are used:
+\begin{itemize}
+	\item \textbf{Prefix \texttt{0x}:} Standard in C, C++, Rust, Python, Java, JavaScript, and x86 assembly (e.g., \texttt{0xDEADBEEF}).
+	\item \textbf{Prefix \texttt{\#}:} Standard in Web development for CSS colors (e.g., \texttt{\#FF5733}).
+	\item \textbf{Suffix \texttt{h}:} Frequently used in legacy assembly languages (e.g., \texttt{3FA4h}).
+\end{itemize}
+
+\subsubsection{Conversion Algorithms}
+
+\paragraph{1. Binary to Hexadecimal (and Vice Versa)}
+Converting between binary and hexadecimal requires zero arithmetic, only bit grouping:
+
+\begin{enumerate}
+	\item Group the binary bits into sets of 4, starting from the Least Significant Bit (LSB, rightmost).
+	\item Pad the left side with leading zeros if the total bit count is not a multiple of 4.
+	\item Replace each 4-bit group with its corresponding hexadecimal digit.
+\end{enumerate}
+
+\textbf{Example: Convert \texttt{1101101011111110}$_2$ to Hexadecimal}
+\begin{enumerate}
+	\item Group into 4-bit nibbles: \texttt{1101 | 1010 | 1111 | 1110}
+	\item Translate each nibble:
+	$$\texttt{1101}_2 = 13_{10} = \texttt{D}_{16}$$
+	$$\texttt{1010}_2 = 10_{10} = \texttt{A}_{16}$$
+	$$\texttt{1111}_2 = 15_{10} = \texttt{F}_{16}$$
+	$$\texttt{1110}_2 = 14_{10} = \texttt{E}_{16}$$
+	\item Combine: \texttt{0xDAFE}
+\end{enumerate}
+
+\paragraph{2. Hexadecimal to Decimal}
+Like binary, hexadecimal is positional. Each position $i$ carries a weight of $16^i$:
+
+\begin{equation}
+	N_{10} = \sum_{i=0}^{n-1} d_i \cdot 16^i
+\end{equation}
+
+\textbf{Example: Convert \texttt{0x2A3C} to Decimal}
+\begin{equation}
+\begin{array}{r l}
+	N_{10} &= (2 \cdot 16^3) + (10 \cdot 16^2) + (3 \cdot 16^1) + (12 \cdot 16^0) \\
+	&= (2 \cdot 4096) + (10 \cdot 256) + (3 \cdot 16) + (12 \cdot 1) \\
+	&= 8192 + 2560 + 48 + 12 \\
+	&= 10812_{10}
+\end{array}
+\end{equation}
+
+\paragraph{3. Decimal to Hexadecimal (Repeated Division)}
+To convert a decimal integer to hexadecimal, divide repeatedly by 16 and collect the remainders from bottom to top:
+
+\textbf{Example: Convert $48879_{10}$ to Hexadecimal}
+\begin{itemize}
+	\item $48879 \div 16 = 3054$, remainder $15 \Rightarrow \texttt{F}$ (LSB)
+	\item $3054 \div 16 = 190$, remainder $14 \Rightarrow \texttt{E}$
+	\item $190 \div 16 = 11$, remainder $14 \Rightarrow \texttt{E}$
+	\item $11 \div 16 = 0$, remainder $11 \Rightarrow \texttt{B}$ (MSB)
+\end{itemize}
+Reading remainders from MSB to LSB gives: \texttt{0xBEEF}.
+
+\subsubsection{Practical Applications in Software Systems}
+
+Hexadecimal is ubiquitous across all software engineering domains due to its alignment with bytes ($1 \mathrm{\ byte} = 2 \mathrm{\ hex\ digits}$):
+
+\begin{itemize}
+	\item \textbf{Memory Addresses \& Pointers:} Debuggers (GDB, LLDB) and low-level languages represent RAM memory addresses in hex (e.g., \texttt{0x7fff5fbff000}). Since 1 byte is 2 hex characters, an 8-byte pointer is cleanly expressed as 16 hex digits.
+	\item \textbf{Hex Dumps and Binary Inspection:} Low-level utilities like \texttt{hexdump} or \texttt{xxd} display compiled binaries, network packets, and disk sectors in hex paired with ASCII representation:
+	\begin{verbatim}
+00000000: 7f45 4c46 0201 0100 0000 0000 0000 0000  .ELF............
+	\end{verbatim}
+	\item \textbf{Color Representation:} Web design and graphics pipelines specify RGB colors using 3 bytes (24 bits total), where each byte represents Red, Green, and Blue intensity from \texttt{00} to \texttt{FF} ($0 \dots 255$):
+	$$\mbox{CSS: } \texttt{\#FF5733} \Rightarrow \mbox{Red: } \texttt{FF} (255), \mbox{ Green: } \texttt{57} (87), \mbox{ Blue: } \texttt{33} (51)$$
+	\item \textbf{Networking \& Cryptography:} Hardware MAC addresses (\texttt{00:1A:2B:3C:4D:5E}), IPv6 addresses (\texttt{2001:0db8:85a3::8a2e:0370:7334}), and cryptographic hashes (e.g., SHA-256 output) are rendered as hex strings for clarity.
+\end{itemize}
+
 \subsection{ASCII/Unicode}
+
+While numbers are directly mapped to binary through positional notation, human communication relies on written languages composed of letters, punctuation, and symbols. For a computer to process, store, or transmit text, it must establish a deterministic mapping convention between binary numbers and graphical symbols (graphemes). This mapping convention is known as a \textbf{Character Encoding}.
+
+
+\subsubsection{ASCII: The 7-Bit Foundation}
+
+Created in 1963 by the American Standards Association (now ANSI), the \textbf{American Standard Code for Information Interchange (ASCII)} was the first universally adopted character encoding standard for computing.
+
+ASCII is a \textbf{7-bit encoding scheme}, providing $2^7 = 128$ unique code points (numbered $0$ to $127$, or \texttt{0x00} to \texttt{0x7F}). These 128 positions are divided into two primary categories:
+
+\begin{itemize}
+	\item \textbf{Control Characters ($0 \dots 31$ and $127$):} Non-printable signals designed to control hardware devices (teletypes, printers, and terminals). Key control codes still used in modern software include:
+	\begin{itemize}
+		\item \texttt{0x00} (\textsf{NUL}): Null terminator, used in C/C++ to mark the end of strings.
+		\item \texttt{0x09} (\textsf{TAB}): Horizontal Tabulation.
+		\item \texttt{0x0A} (\textsf{LF}): Line Feed (\texttt{\textbackslash n}), standard newline on Linux and macOS.
+		\item \texttt{0x0D} (\textsf{CR}): Carriage Return (\texttt{\textbackslash r}), paired with LF (\texttt{\textbackslash r\textbackslash n}) on Windows.
+	\end{itemize}
+	\item \textbf{Printable Characters ($32 \dots 126$):} Standard symbols including space (\texttt{0x20}), digits \texttt{'0'}-\texttt{'9'} (\texttt{0x30}-\texttt{0x39}), uppercase letters \texttt{'A'}-\texttt{'Z'} (\texttt{0x41}-\texttt{0x5A}), lowercase letters \texttt{'a'}-\texttt{'z'} (\texttt{0x61}-\texttt{0x7A}), and punctuation.
+\end{itemize}
+
+\paragraph{Bit Manipulation Trick: Case Conversion}
+ASCII was designed with hardware efficiency in mind. Notice the binary relationship between uppercase and lowercase letters:
+$$\texttt{'A'} = 65_{10} = \texttt{0100 0001}_2 \quad \Longleftrightarrow \quad \texttt{'a'} = 97_{10} = \texttt{0110 0001}_2$$
+Converting between uppercase and lowercase requires toggling a single bit (Bit 5, weight $32_{10}$ or \texttt{0x20}):
+$$\mbox{Lowercase} = \mbox{Uppercase} \mid \texttt{0x20} \qquad \mbox{Uppercase} = \mbox{Lowercase} \mathbin{\&} \sim\texttt{0x20}$$
+
+\begin{table}[H]
+	\centering
+	\resizebox{\linewidth}{!}{%
+	\begin{tabular}{|c|c|c|c||c|c|c|c|}
+		\hline
+		\textbf{Dec} & \textbf{Hex} & \textbf{Binary} & \textbf{Char} & \textbf{Dec} & \textbf{Hex} & \textbf{Binary} & \textbf{Char} \\ \hline
+		32 & \texttt{0x20} & \texttt{0010 0000} & \textsf{[Space]} & 65 & \texttt{0x41} & \texttt{0100 0001} & \texttt{A} \\ \hline
+		48 & \texttt{0x30} & \texttt{0011 0000} & \texttt{0} & 66 & \texttt{0x42} & \texttt{0100 0010} & \texttt{B} \\ \hline
+		49 & \texttt{0x31} & \texttt{0011 0001} & \texttt{1} & 97 & \texttt{0x61} & \texttt{0110 0001} & \texttt{a} \\ \hline
+		50 & \texttt{0x32} & \texttt{0011 0010} & \texttt{2} & 98 & \texttt{0x62} & \texttt{0110 0010} & \texttt{b} \\ \hline
+	\end{tabular}%
+	}
+	\caption{Representative ASCII Character Encodings.}
+	\label{tab:ascii_sample}
+\end{table}
+
+
+
+\subsubsection{The Fragmentation Era: Extended ASCII and Code Pages}
+
+Because computers store data in 8-bit bytes, 7-bit ASCII left the Most Significant Bit (bit 7) unused. To support non-English characters (accented letters like \texttt{é}, \texttt{ñ}, \texttt{ü}), hardware manufacturers utilized the upper 128 slots ($128 \dots 255$, or \texttt{0x80} \dots \texttt{0xFF}).
+
+This led to severe fragmentation known as \textbf{Code Pages}:
+\begin{itemize}
+	\item \textbf{ISO-8859-1 (Latin-1):} Standardized Western European characters.
+	\item \textbf{Windows-1252:} Microsoft's default encoding for Western languages.
+	\item \textbf{OEM Code Page 437:} Original IBM PC character set containing box-drawing characters.
+\end{itemize}
+
+Because these 8-bit standards were mutually incompatible, opening a document saved in one code page on a system using another resulted in severe text corruption known as \textbf{Mojibake} (e.g., displaying \texttt{Ã©} instead of \texttt{é}).
+
+
+
+\subsubsection{Unicode: The Universal Character Set}
+
+To eliminate encoding fragmentation, the \textbf{Unicode Consortium} was established in 1991 to create a single, universal character set covering every written human language, historical script, mathematical symbol, and emoji.
+
+Unicode decouples the \textbf{abstract identity} of a character from its \textbf{binary storage format}:
+\begin{itemize}
+	\item \textbf{Code Point:} A unique number assigned to every symbol, written in hexadecimal with the notation $U+XXXX$. The Unicode space spans $U+0000$ to $U+10FFFF$ (over 1.1 million possible code points).
+	\item \textbf{Character Encoding Form:} The mechanism used to encode Unicode code points into sequences of bytes in memory or storage.
+\end{itemize}
+
+\paragraph{Unicode Encoding Formats (UTF-8, UTF-16, UTF-32)}
+
+\begin{enumerate}
+	\item \textbf{UTF-32 (Fixed-Width 4 Bytes):}
+	Encodes every code point as a fixed 32-bit (4-byte) integer.
+	\begin{itemize}
+		\item \textit{Advantage:} Constant-time $O(1)$ string indexing (the $i$-th character is always at byte offset $4i$).
+		\item \textit{Disadvantage:} Wasteful memory footprint; ASCII text consumes $4\times$ more storage than necessary.
+	\end{itemize}
+
+	\item \textbf{UTF-16 (Variable-Width 2 or 4 Bytes):}
+	Encodes code points using 1 or 2 16-bit units. Code points above $U+FFFF$ use two 16-bit units called \textbf{Surrogate Pairs}. Used internally by Java, JavaScript (V8 engine), C\# (.NET), and the Windows API.
+
+	\item \textbf{UTF-8 (Variable-Width 1 to 4 Bytes):}
+	Designed by Ken Thompson and Rob Pike in 1992, UTF-8 is the dominant encoding of the modern web ($>98\%$ of all websites).
+\end{enumerate}
+
+
+
+\subsubsection{The Elegance of UTF-8}
+
+UTF-8 uses a variable-width scheme of 1 to 4 bytes based on the code point magnitude:
+
+\begin{table}[H]
+	\centering
+	\resizebox{\linewidth}{!}{%
+	\begin{tabular}{|l|l|l|l|}
+		\hline
+		\textbf{Code Point Range} & \textbf{Bytes} & \textbf{Binary Encoding Pattern} & \textbf{Target Scripts} \\ \hline
+		$U+0000 \dots U+007F$ & 1 & \texttt{0xxxxxxx} & ASCII characters \\ \hline
+		$U+0080 \dots U+07FF$ & 2 & \texttt{110xxxxx 10xxxxxx} & Latin accents, Greek, Cyrillic, Arabic \\ \hline
+		$U+0800 \dots U+FFFF$ & 3 & \texttt{1110xxxx 10xxxxxx 10xxxxxx} & CJK (Chinese, Japanese, Korean) \\ \hline
+		$U+10000 \dots U+10FFFF$ & 4 & \texttt{11110xxx 10xxxxxx 10xxxxxx 10xxxxxx} & Emojis, historical scripts \\ \hline
+	\end{tabular}%
+	}
+	\caption{UTF-8 Variable-Width Byte Encoding Rules.}
+	\label{tab:utf8_rules}
+\end{table}
+
+\paragraph{Key Engineering Design Strengths of UTF-8:}
+\begin{itemize}
+	\item \textbf{100\% ASCII Backward Compatibility:} Any valid 7-bit ASCII document is already a valid UTF-8 document, as single-byte UTF-8 starts with a leading \texttt{0} bit.
+	\item \textbf{Self-Synchronizing Stream:} Continuation bytes always begin with the prefix bit pattern \texttt{10xxxxxx}. If a network packet drops bytes, a decoder can immediately find the start of the next character by skipping forward until a byte starting with \texttt{0} or \texttt{11} is encountered.
+	\item \textbf{No Endianness Ambiguity:} Unlike UTF-16 and UTF-32, UTF-8 is a sequence of individual 8-bit bytes, avoiding Byte Order Mark (BOM) endianness issues between Big-Endian and Little-Endian architectures.
+\end{itemize}
 
 \section{Digital Logic \& Circuits}
 \subsection{Boolean Algebra}
